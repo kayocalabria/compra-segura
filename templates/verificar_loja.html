@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% from "macros.html" import campo %}
+
+{% block titulo %}Verificar loja - Compra Segura{% endblock %}
+
+{% block conteudo %}
+<!-- cabeçalho da página -->
+<header class="cabecalho-pagina">
+    <div class="container">
+        <span class="subtitulo-claro">ANÁLISE DEMONSTRATIVA</span>
+        <h1>Verificador de loja</h1>
+
+        <p>
+            Informe o endereço de uma loja e veja quais pontos devem ser
+            observados antes de realizar uma compra.
+        </p>
+    </div>
+</header>
+
+<!-- conteúdo principal -->
+<main>
+    <!-- seção -->
+    <section class="container py-5">
+        <div class="row">
+            <div class="col-lg-7 mb-4">
+                <div class="card card-formulario">
+                    <div class="card-body">
+                        <h2 class="h4">Consulte uma loja</h2>
+
+                        <p>
+                            Digite o endereço completo do site que deseja
+                            verificar.
+                        </p>
+
+                        <!-- formulário: é enviado para o servidor, que salva a consulta -->
+                        <form method="post" novalidate>
+                            <!-- token de segurança do Flask-WTF -->
+                            {{ form.hidden_tag() }}
+
+                            {{ campo(form.endereco, "Exemplo: www.nomeloja.com.br") }}
+
+                            {{ form.enviar(class="btn btn-primary") }}
+                        </form>
+
+                        <!-- resultado, só aparece depois de enviar -->
+                        {% if verificacao %}
+                        <div class="alert alert-warning mt-4">
+                            <h3 class="h5">Resultado da análise</h3>
+                            <p>Endereço informado: <strong>{{ verificacao.endereco }}</strong></p>
+                            <p>Não foi possível confirmar se a loja é segura.</p>
+                            <p class="mb-0">Antes de comprar, procure os dados da empresa, pesquise reclamações e compare o preço em outras lojas.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 mb-4">
+                <img src="{{ url_for('static', filename='img/loja.png') }}" class="img-fluid imagem-conteudo" alt="Celular utilizado em compra on-line">
+            </div>
+        </div>
+    </section>
+
+    <!-- seção -->
+    <section class="secao-cinza">
+        <div class="container">
+            <div class="titulo-secao">
+                <span class="subtitulo">LISTA DE VERIFICAÇÃO</span>
+                <h2>O que observar em uma loja?</h2>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card card-dica h-100">
+                        <div class="card-body">
+                            <h3 class="h5">Endereço do site</h3>
+
+                            <p>
+                                Verifique se o nome da loja está escrito
+                                corretamente e se não existem letras ou
+                                números estranhos no endereço.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card card-dica h-100">
+                        <div class="card-body">
+                            <h3 class="h5">Dados da empresa</h3>
+
+                            <p>
+                                Procure CNPJ, endereço, telefone, e-mail e
+                                canais de atendimento ao consumidor.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card card-dica h-100">
+                        <div class="card-body">
+                            <h3 class="h5">Reputação</h3>
+
+                            <p>
+                                Pesquise reclamações e veja como a empresa
+                                responde aos problemas dos clientes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card card-dica h-100">
+                        <div class="card-body">
+                            <h3 class="h5">Pagamento</h3>
+
+                            <p>
+                                Desconfie quando uma loja desconhecida
+                                aceitar apenas Pix ou transferência.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- seção -->
+    <section class="container py-5">
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="alert alert-danger h-100">
+                    <h2 class="h4">Sinais de perigo</h2>
+
+                    <ul class="mb-0">
+                        <li>Preço muito abaixo do encontrado no mercado;</li>
+                        <li>Erros de português e imagens de baixa qualidade;</li>
+                        <li>Ausência de informações sobre a empresa;</li>
+                        <li>Pressão para realizar o pagamento rapidamente;</li>
+                        <li>Link recebido de um contato desconhecido.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6 mb-4">
+                <div class="alert alert-success h-100">
+                    <h2 class="h4">Boas práticas</h2>
+
+                    <ul class="mb-0">
+                        <li>Digite o endereço da loja no navegador;</li>
+                        <li>Pesquise a empresa antes de comprar;</li>
+                        <li>Leia as regras de troca e devolução;</li>
+                        <li>Guarde os comprovantes da compra;</li>
+                        <li>Confira os dados antes do pagamento.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

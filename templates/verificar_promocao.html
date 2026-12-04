@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% from "macros.html" import campo %}
+
+{% block titulo %}Verificar promoção - Compra Segura{% endblock %}
+
+{% block conteudo %}
+<!-- cabeçalho da página -->
+<header class="cabecalho-pagina cabecalho-promocao">
+    <div class="container">
+        <span class="subtitulo-claro">COMPARE ANTES DE COMPRAR</span>
+        <h1>Verificador de promoção</h1>
+
+        <p>
+            Calcule o desconto anunciado e consulte cuidados importantes
+            antes de aproveitar uma oferta.
+        </p>
+    </div>
+</header>
+
+<!-- conteúdo principal -->
+<main>
+    <!-- seção -->
+    <section class="container py-5">
+        <div class="row">
+            <div class="col-lg-7 mb-4">
+                <div class="card card-formulario">
+                    <div class="card-body">
+                        <h2 class="h4">Analise uma promoção</h2>
+
+                        <!-- formulário: é enviado para o servidor, que calcula o desconto -->
+                        <form method="post" novalidate>
+                            {{ form.hidden_tag() }}
+
+                            {{ campo(form.produto, "Exemplo: Televisão") }}
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    {{ campo(form.preco_anterior, "Exemplo: 2500") }}
+                                </div>
+
+                                <div class="col-md-6">
+                                    {{ campo(form.preco_promocional, "Exemplo: 1800") }}
+                                </div>
+                            </div>
+
+                            {{ form.enviar(class="btn btn-warning") }}
+                        </form>
+
+                        <!-- resultado, só aparece depois de enviar -->
+                        {% if promocao %}
+                        <div class="alert alert-success mt-4">
+                            <h3 class="h5">Resultado da promoção</h3>
+                            <p>Produto: <strong>{{ promocao.produto }}</strong></p>
+                            <p>Desconto: <strong>{{ "%.0f"|format(promocao.desconto) }}%</strong></p>
+                            <p>Economia: <strong>R$ {{ "%.2f"|format(promocao.economia) }}</strong></p>
+                            <p class="mb-0">Compare o preço em outros sites antes de comprar.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 mb-4">
+                <img src="{{ url_for('static', filename='img/promocao.jpg') }}" class="img-fluid imagem-conteudo" alt="Sacolas representando promoção">
+            </div>
+        </div>
+    </section>
+
+    <!-- seção -->
+    <section class="secao-promocao">
+        <div class="container">
+            <div class="titulo-secao">
+                <span class="subtitulo">PROMOÇÃO OU ARMADILHA?</span>
+                <h2>Não observe apenas o desconto</h2>
+
+                <p>
+                    O valor final, o frete, a reputação da loja e as
+                    condições de pagamento também precisam ser analisados.
+                </p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card card-dica h-100">
+                        <div class="card-body">
+                            <h3 class="h5">Compare os preços</h3>
+
+                            <p>
+                                Consulte o mesmo produto em outras lojas.
+                                Um grande percentual de desconto não garante
+                                o menor preço.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card card-dica h-100">
+                        <div class="card-body">
+                            <h3 class="h5">Confira o frete</h3>
+
+                            <p>
+                                Uma promoção pode deixar de ser vantajosa
+                                quando possui um frete muito alto ou um
+                                prazo de entrega muito longo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card card-dica h-100">
+                        <div class="card-body">
+                            <h3 class="h5">Cuidado com a urgência</h3>
+
+                            <p>
+                                Cronômetros e mensagens como “última
+                                unidade” podem tentar apressar a decisão do
+                                consumidor.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- seção -->
+    <section class="container py-5">
+        <div class="alert alert-warning">
+            <h2 class="h4">Antes de finalizar a compra</h2>
+
+            <p>
+                Tire uma captura de tela da oferta e guarde o anúncio, o
+                valor, o prazo de entrega e as condições informadas pela
+                loja. Esses registros podem ajudar caso ocorra algum
+                problema.
+            </p>
+
+            <p class="mb-0">
+                Uma promoção verdadeira também deve apresentar informações
+                claras sobre produto, pagamento, entrega e troca.
+            </p>
+        </div>
+    </section>
+</main>
+{% endblock %}

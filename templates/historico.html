@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block titulo %}Histórico - Compra Segura{% endblock %}
+
+{% block conteudo %}
+<!-- cabeçalho da página -->
+<header class="cabecalho-pagina">
+    <div class="container">
+        <span class="subtitulo-claro">CONSULTAS SALVAS</span>
+        <h1>Histórico</h1>
+
+        <p>
+            Veja as últimas lojas e promoções verificadas no site.
+        </p>
+    </div>
+</header>
+
+<!-- conteúdo principal -->
+<main>
+    <section class="container py-5">
+        <div class="row">
+            <!-- últimas lojas -->
+            <div class="col-lg-6 mb-4">
+                <h2 class="h4">Lojas verificadas</h2>
+
+                {% if lojas %}
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Endereço</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for loja in lojas %}
+                        <tr>
+                            <td>{{ loja.endereco }}</td>
+                            <td>{{ loja.criado_em.strftime('%d/%m/%Y %H:%M') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p>Nenhuma loja verificada ainda.</p>
+                {% endif %}
+            </div>
+
+            <!-- últimas promoções -->
+            <div class="col-lg-6 mb-4">
+                <h2 class="h4">Promoções analisadas</h2>
+
+                {% if promocoes %}
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Desconto</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for promocao in promocoes %}
+                        <tr>
+                            <td>{{ promocao.produto }}</td>
+                            <td>{{ "%.0f"|format(promocao.desconto) }}%</td>
+                            <td>{{ promocao.criado_em.strftime('%d/%m/%Y %H:%M') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p>Nenhuma promoção analisada ainda.</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

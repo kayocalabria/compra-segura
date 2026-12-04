@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block titulo %}Página não encontrada - Compra Segura{% endblock %}
+
+{% block conteudo %}
+<main>
+    <section class="container py-5 text-center">
+        <h1>Página não encontrada</h1>
+
+        <p>O endereço acessado não existe.</p>
+
+        <a href="{{ url_for('inicio') }}" class="btn btn-primary">Voltar para o início</a>
+    </section>
+</main>
+{% endblock %}

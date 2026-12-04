@@ -1,0 +1,11 @@
+<!-- mostra um campo do formulário com o rótulo e as mensagens de erro -->
+{% macro campo(field, placeholder="") %}
+<div class="mb-3">
+    {{ field.label(class="form-label") }}
+    {{ field(class="form-control" + (" is-invalid" if field.errors else ""), placeholder=placeholder) }}
+
+    {% for erro in field.errors %}
+    <div class="invalid-feedback">{{ erro }}</div>
+    {% endfor %}
+</div>
+{% endmacro %}

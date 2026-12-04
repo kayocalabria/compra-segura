@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block titulo %}Compra Segura{% endblock %}
+
+{% block conteudo %}
+<!-- cabeçalho da página -->
+<header class="area-principal">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <span class="selo">NAVEGUE • VERIFIQUE • COMPRE</span>
+
+                <h1 class="mt-3">
+                    Mais segurança para suas compras on-line
+                </h1>
+
+                <p class="lead">
+                    Consulte lojas, analise promoções e aprenda a reconhecer
+                    sinais de golpes antes de realizar uma compra.
+                </p>
+
+                <a href="{{ url_for('verificar_loja') }}" class="btn btn-warning me-2">
+                    Verificar uma loja
+                </a>
+
+                <a href="{{ url_for('educacao') }}" class="btn btn-outline-light">
+                    Ver dicas de segurança
+                </a>
+            </div>
+
+            <div class="col-lg-6 mt-4 mt-lg-0">
+                <img src="{{ url_for('static', filename='img/principal.jpg') }}" class="img-fluid imagem-principal" alt="Pessoa realizando uma compra pela internet">
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- conteúdo principal -->
+<main>
+    <!-- seção -->
+    <section class="container py-5">
+        <div class="titulo-secao">
+            <span class="subtitulo">NOSSOS RECURSOS</span>
+            <h2>Como o Compra Segura pode ajudar?</h2>
+
+            <p>
+                Utilize nossas ferramentas demonstrativas e consulte
+                conteúdos educativos antes de concluir sua compra.
+            </p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card card-servico h-100">
+                    <div class="card-body">
+                        <h3 class="h5">Verificador de loja</h3>
+
+                        <p>
+                            Informe o endereço de uma loja e receba uma
+                            análise demonstrativa com cuidados importantes.
+                        </p>
+
+                        <a href="{{ url_for('verificar_loja') }}" class="btn btn-primary">
+                            Verificar loja
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card card-servico h-100">
+                    <div class="card-body">
+                        <h3 class="h5">Verificador de promoção</h3>
+
+                        <p>
+                            Compare o preço anterior com o atual e descubra
+                            o percentual de desconto anunciado.
+                        </p>
+
+                        <a href="{{ url_for('verificar_promocao') }}" class="btn btn-primary">
+                            Analisar promoção
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card card-servico h-100">
+                    <div class="card-body">
+                        <h3 class="h5">Educação</h3>
+
+                        <p>
+                            Aprenda sobre links suspeitos, pagamentos,
+                            promoções falsas e direitos do consumidor.
+                        </p>
+
+                        <a href="{{ url_for('educacao') }}" class="btn btn-primary">
+                            Ver orientações
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- seção -->
+    <section class="secao-passos">
+        <div class="container">
+            <div class="titulo-secao">
+                <span class="subtitulo">PASSO A PASSO</span>
+                <h2>Antes de comprar pela internet</h2>
+            </div>
+
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="numero-passo">1</div>
+                    <h3 class="h5">Pesquise</h3>
+
+                    <p>
+                        Procure informações sobre a loja e leia avaliações
+                        feitas por outros consumidores.
+                    </p>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="numero-passo">2</div>
+                    <h3 class="h5">Compare</h3>
+
+                    <p>
+                        Consulte o preço em outros sites e confira todas as
+                        condições da promoção.
+                    </p>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="numero-passo">3</div>
+                    <h3 class="h5">Confirme</h3>
+
+                    <p>
+                        Antes de pagar, confira o endereço do site e os
+                        dados do destinatário.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- seção -->
+    <section class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-4">
+                <img src="{{ url_for('static', filename='img/pagamento.jpg') }}" class="img-fluid imagem-conteudo" alt="Pagamento digital seguro">
+            </div>
+
+            <div class="col-lg-7">
+                <span class="subtitulo">INFORMAÇÃO TAMBÉM PROTEGE</span>
+                <h2>Pequenos cuidados podem evitar grandes prejuízos</h2>
+
+                <p>
+                    Sites falsos podem imitar lojas conhecidas para obter
+                    dados pessoais, bancários ou pagamentos. Por isso, é
+                    importante analisar o endereço, a oferta e a forma de
+                    pagamento.
+                </p>
+
+                <ul class="lista-verificacao">
+                    <li>Confira o endereço eletrônico da loja;</li>
+                    <li>Evite clicar em links desconhecidos;</li>
+                    <li>Compare preços em diferentes sites;</li>
+                    <li>Guarde comprovantes, pedidos e conversas.</li>
+                </ul>
+
+                <a href="{{ url_for('educacao') }}" class="btn btn-primary">
+                    Aprender mais
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

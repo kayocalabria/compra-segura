@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% from "macros.html" import campo %}
+
+{% block titulo %}Sobre - Compra Segura{% endblock %}
+
+{% block conteudo %}
+<!-- cabeçalho da página -->
+<header class="cabecalho-pagina cabecalho-sobre">
+    <div class="container">
+        <span class="subtitulo-claro">CONHEÇA O PROJETO</span>
+        <h1>Sobre o Compra Segura</h1>
+
+        <p>
+            Um site imaginário criado para incentivar compras on-line mais
+            conscientes.
+        </p>
+    </div>
+</header>
+
+<!-- conteúdo principal -->
+<main>
+    <!-- seção -->
+    <section class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4">
+                <img src="{{ url_for('static', filename='img/sobre.jpg') }}" class="img-fluid imagem-conteudo" alt="Atendimento ao consumidor">
+            </div>
+
+            <div class="col-lg-6">
+                <span class="subtitulo">NOSSA PROPOSTA</span>
+                <h2>Segurança começa com informação</h2>
+
+                <p>
+                    O Compra Segura surgiu como uma proposta de solução para
+                    pessoas que possuem dificuldade para identificar lojas,
+                    links e promoções confiáveis na internet.
+                </p>
+
+                <p>
+                    O projeto reúne ferramentas demonstrativas e conteúdos
+                    educativos que mostram cuidados importantes antes,
+                    durante e depois de uma compra on-line.
+                </p>
+
+                <div class="alert alert-warning">
+                    Este site possui finalidade exclusivamente acadêmica.
+                    As análises apresentadas são simulações e não garantem
+                    que uma loja ou promoção seja segura.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- seção -->
+    <section class="secao-cinza">
+        <div class="container">
+            <div class="titulo-secao">
+                <span class="subtitulo">OBJETIVOS</span>
+                <h2>O que queremos proporcionar?</h2>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="card card-dica h-100">
+                        <div class="card-body">
+                            <h3 class="h5">Verificação</h3>
+                            <p>Estimular a pesquisa antes da compra.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <div class="card card-dica h-100">
+                        <div class="card-body">
+                            <h3 class="h5">Prevenção</h3>
+                            <p>Ajudar a reconhecer sinais de golpes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <div class="card card-dica h-100">
+                        <div class="card-body">
+                            <h3 class="h5">Educação</h3>
+                            <p>Compartilhar orientações confiáveis.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <div class="card card-dica h-100">
+                        <div class="card-body">
+                            <h3 class="h5">Proteção</h3>
+                            <p>Incentivar decisões mais cuidadosas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- seção -->
+    <section class="container py-5">
+        <div class="row">
+            <div class="col-lg-5 mb-4">
+                <span class="subtitulo">FALE CONOSCO</span>
+                <h2>Envie uma mensagem</h2>
+
+                <p>
+                    Utilize o formulário para enviar dúvidas, sugestões ou
+                    comentários sobre o projeto.
+                </p>
+
+                <p>
+                    A mensagem fica salva no banco de dados do site para
+                    que a equipe do projeto possa ler depois.
+                </p>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="card card-formulario">
+                    <div class="card-body">
+                        <!-- aviso de mensagem enviada (vem do flash no app.py) -->
+                        {% for aviso in get_flashed_messages() %}
+                        <div class="alert alert-success">{{ aviso }}</div>
+                        {% endfor %}
+
+                        <!-- formulário: a mensagem é salva no banco -->
+                        <form method="post" novalidate>
+                            {{ form.hidden_tag() }}
+
+                            {{ campo(form.nome) }}
+                            {{ campo(form.email) }}
+
+                            <div class="mb-3">
+                                {{ form.mensagem.label(class="form-label") }}
+                                {{ form.mensagem(class="form-control" + (" is-invalid" if form.mensagem.errors else ""), rows=5) }}
+
+                                {% for erro in form.mensagem.errors %}
+                                <div class="invalid-feedback">{{ erro }}</div>
+                                {% endfor %}
+                            </div>
+
+                            {{ form.enviar(class="btn btn-primary") }}
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

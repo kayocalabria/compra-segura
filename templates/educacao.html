@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+
+{% block titulo %}Educação - Compra Segura{% endblock %}
+
+{% block conteudo %}
+<!-- cabeçalho da página -->
+<header class="cabecalho-pagina cabecalho-educacao">
+    <div class="container">
+        <span class="subtitulo-claro">CONHECIMENTO PROTEGE</span>
+        <h1>Educação para compras on-line</h1>
+
+        <p>
+            Aprenda a reconhecer riscos, proteger seus dados e conhecer
+            seus direitos como consumidor.
+        </p>
+    </div>
+</header>
+
+<!-- conteúdo principal -->
+<main>
+    <!-- seção -->
+    <section class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-4">
+                <img src="{{ url_for('static', filename='img/educacao.jpg') }}" class="img-fluid imagem-conteudo" alt="Pessoa consultando informações">
+            </div>
+
+            <div class="col-lg-7">
+                <span class="subtitulo">GUIA DO CONSUMIDOR</span>
+                <h2>Informação antes, durante e depois da compra</h2>
+
+                <p>
+                    Comprar pela internet oferece praticidade, mas exige
+                    atenção. Antes da compra, é importante pesquisar a loja
+                    e comparar preços. Durante o pagamento, o consumidor
+                    deve conferir os dados. Depois, deve guardar o pedido,
+                    a nota fiscal e os comprovantes.
+                </p>
+
+                <p>
+                    De acordo com o Procon-SP, o fornecedor on-line deve
+                    apresentar informações claras, disponibilizar canais
+                    de atendimento e utilizar mecanismos de segurança para
+                    proteger o pagamento e os dados do consumidor.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- seção -->
+    <section class="secao-cinza">
+        <div class="container">
+            <div class="titulo-secao">
+                <span class="subtitulo">APRENDA MAIS</span>
+                <h2>Principais cuidados nas compras on-line</h2>
+            </div>
+
+            <!-- perguntas em sanfona (accordion) -->
+            <div class="accordion" id="conteudosEducativos">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#conteudoUm">
+                            Como identificar um link suspeito?
+                        </button>
+                    </h2>
+
+                    <div id="conteudoUm" class="accordion-collapse collapse show" data-bs-parent="#conteudosEducativos">
+                        <div class="accordion-body">
+                            <p>
+                                Confira com atenção o endereço exibido no
+                                navegador. Sites falsos podem trocar uma
+                                letra, utilizar números no lugar de letras
+                                ou acrescentar palavras para imitar uma
+                                empresa conhecida.
+                            </p>
+
+                            <p>
+                                Evite abrir links de promoções recebidos por
+                                mensagens de desconhecidos. Quando quiser
+                                acessar uma loja, prefira digitar o endereço
+                                conhecido no navegador ou utilizar o
+                                aplicativo oficial da empresa.
+                            </p>
+
+                            <p class="mb-0">
+                                Também não informe senhas, números de cartão
+                                ou códigos recebidos por mensagem em páginas
+                                abertas a partir de links suspeitos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#conteudoDois">
+                            É seguro cadastrar o cartão?
+                        </button>
+                    </h2>
+
+                    <div id="conteudoDois" class="accordion-collapse collapse" data-bs-parent="#conteudosEducativos">
+                        <div class="accordion-body">
+                            <p>
+                                Cadastre o cartão somente em lojas nas quais
+                                você confia. Antes disso, pesquise a empresa,
+                                leia sua política de privacidade e confira
+                                se o endereço acessado está correto.
+                            </p>
+
+                            <p>
+                                Quando o banco disponibilizar essa opção,
+                                prefira utilizar um cartão virtual. Ele pode
+                                evitar que os dados do cartão físico sejam
+                                informados diretamente na compra.
+                            </p>
+
+                            <p class="mb-0">
+                                Nunca envie foto do cartão, senha bancária
+                                ou código de confirmação para vendedores por
+                                aplicativos de mensagem.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#conteudoTres">
+                            Como reconhecer uma promoção falsa?
+                        </button>
+                    </h2>
+
+                    <div id="conteudoTres" class="accordion-collapse collapse" data-bs-parent="#conteudosEducativos">
+                        <div class="accordion-body">
+                            <p>
+                                Compare o preço em diferentes lojas e
+                                desconfie de valores muito menores que os
+                                normalmente encontrados. Observe também o
+                                frete e as condições de pagamento.
+                            </p>
+
+                            <p>
+                                Uma mensagem com urgência exagerada pode
+                                tentar impedir que o consumidor pesquise.
+                                Frases como “compre agora” ou “última
+                                oportunidade” não comprovam que a promoção
+                                é verdadeira.
+                            </p>
+
+                            <p class="mb-0">
+                                Guarde o anúncio da oferta. O registro pode
+                                ser importante se o preço ou as condições
+                                forem alterados posteriormente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#conteudoQuatro">
+                            Quais cuidados devo ter com o Pix?
+                        </button>
+                    </h2>
+
+                    <div id="conteudoQuatro" class="accordion-collapse collapse" data-bs-parent="#conteudosEducativos">
+                        <div class="accordion-body">
+                            <p>
+                                Antes de confirmar um Pix, confira o nome,
+                                parte do CPF ou CNPJ, o banco e o valor da
+                                transação. Se alguma informação estiver
+                                diferente, não conclua o pagamento.
+                            </p>
+
+                            <p>
+                                Desconfie quando uma loja desconhecida
+                                oferecer um grande desconto apenas para
+                                pagamento por Pix. O pagamento rápido não
+                                substitui a verificação da empresa.
+                            </p>
+
+                            <p class="mb-0">
+                                Caso perceba um golpe, entre em contato
+                                rapidamente com seu banco e procure os
+                                canais oficiais de orientação.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#conteudoCinco">
+                            Quais são os meus direitos?
+                        </button>
+                    </h2>
+
+                    <div id="conteudoCinco" class="accordion-collapse collapse" data-bs-parent="#conteudosEducativos">
+                        <div class="accordion-body">
+                            <p>
+                                Nas compras feitas pela internet, o
+                                consumidor possui direito de arrependimento.
+                                Segundo o Procon-SP, é possível desistir da
+                                compra em até sete dias, contados do
+                                recebimento do produto ou da assinatura do
+                                contrato.
+                            </p>
+
+                            <p>
+                                O fornecedor também deve apresentar
+                                informações claras sobre preço, pagamento,
+                                entrega, troca, cancelamento e atendimento.
+                            </p>
+
+                            <p class="mb-0">
+                                Guarde a confirmação do pedido, a nota
+                                fiscal, os comprovantes e as conversas
+                                realizadas com a empresa.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- seção -->
+    <section class="container py-5">
+        <div class="titulo-secao">
+            <span class="subtitulo">FONTES CONFIÁVEIS</span>
+            <h2>Onde buscar informações e ajuda?</h2>
+
+            <p>
+                Os links abaixo direcionam para páginas externas de órgãos
+                e instituições de referência.
+            </p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card card-fonte h-100">
+                    <div class="card-body">
+                        <h3 class="h5">Procon-SP</h3>
+
+                        <p>
+                            Orientações sobre comércio eletrônico e direitos
+                            do consumidor.
+                        </p>
+
+                        <a href="https://www.procon.sp.gov.br/espaco-consumidor/" target="_blank" class="btn btn-outline-primary">
+                            Acessar Procon
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card card-fonte h-100">
+                    <div class="card-body">
+                        <h3 class="h5">Consumidor.gov.br</h3>
+
+                        <p>
+                            Serviço público para comunicação entre
+                            consumidores e empresas participantes.
+                        </p>
+
+                        <a href="https://www.consumidor.gov.br/" target="_blank" class="btn btn-outline-primary">
+                            Acessar serviço
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card card-fonte h-100">
+                    <div class="card-body">
+                        <h3 class="h5">CERT.br</h3>
+
+                        <p>
+                            Cartilhas e dicas para proteger contas,
+                            dispositivos e dados pessoais.
+                        </p>
+
+                        <a href="https://cartilha.cert.br/" target="_blank" class="btn btn-outline-primary">
+                            Ver cartilha
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card card-fonte h-100">
+                    <div class="card-body">
+                        <h3 class="h5">Banco Central</h3>
+
+                        <p>
+                            Informações oficiais sobre Pix e segurança em
+                            serviços financeiros.
+                        </p>
+
+                        <a href="https://www.bcb.gov.br/" target="_blank" class="btn btn-outline-primary">
+                            Acessar Banco Central
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-primary">
+            <strong>Importante:</strong> o Compra Segura é um projeto
+            acadêmico. Em caso de fraude, procure seu banco, registre as
+            informações disponíveis e busque os canais oficiais de
+            atendimento.
+        </div>
+    </section>
+</main>
+{% endblock %}
