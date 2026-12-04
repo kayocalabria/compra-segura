@@ -1,4 +1,4 @@
-# Compra Segura
+# Compra Segura 
 
 Aplicação Web feita com Flask a partir do site do Trabalho 1. Ajuda o consumidor a verificar lojas,
 analisar promoções e aprender a reconhecer golpes em compras on-line.
@@ -39,7 +39,7 @@ compra-segura/
 ├── requirements.txt    # bibliotecas usadas
 ├── .env.example        # modelo do arquivo .env (chave secreta, banco, nível do log)
 ├── templates/          # páginas HTML com Jinja2
-│   ├── base.html               # menu e rodapé, usados por todas as páginas
+│   ├── base.html               # menu e rodap, usados por todas as páginas
 │   ├── macros.html             # macro que desenha um campo de formulário com seus erros
 │   ├── index.html              # página inicial
 │   ├── verificar_loja.html     # formulário do verificador de loja e resultado
